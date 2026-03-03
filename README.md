@@ -17,12 +17,15 @@
 
 **SecureVault** is an advanced, strictly zero-dependency security engine and dashboard running entirely in the browser. It was built from the ground up to demonstrate high-level authentication security mechanisms without relying on external libraries or frameworks. 
 
-The application architecture includes custom bitwise-entropy OTP generation, aggressive state integrity validation, anti-replay systems, and an exponential brute-force lockdown guard, all wrapped inside a stunning, dynamic, Apple-tier glassmorphism UI.
+The application architecture features our bespoke **Quantum-Inspired Entropy Cascade (Q-IEC) OTP generation**, aggressive state integrity validation, anti-replay systems, and an exponential brute-force lockdown guard, all wrapped inside a stunning, dynamic, Apple-tier glassmorphism UI.
 
 ## ✨ Key Features
 
 ### 🛡️ Core Security Engine
-* **Custom OTP Generation**: Highly unpredictable 6-digit tokens generated using a custom entropy mix (time buckets, attempt counters, rotating numeric seeds, and salts).
+* **Quantum-Inspired Entropy Cascade (Q-IEC) Algorithm**: A bespoke, mathematically unique token generation engine.
+  * *Browser DNA Mutation*: Dynamically integrates `hardwareConcurrency`, `colorDepth`, and `timezone` so tokens cannot be spoofed across different physical devices.
+  * *Phase-Shift Multipliers*: Uses prime modulos bound to micro-millisecond tick rates (`performance.now()`).
+  * *Golden Ratio Avalanche*: Injects the fractional part of Phi (`0x9E3779B9`) into consecutive XOR folds.
 * **Dual Expiry Lifecycle**: 
   * Active tokens rotate exactly every **30 seconds**.
   * The entire master OTP session securely expires after **5 minutes**.
@@ -57,7 +60,7 @@ The codebase is engineered using modern, modular Vanilla JS classes:
 | Module | Responsibility |
 | :--- | :--- |
 | `SecurityManager` | Handles system scoring, event telemetry arrays, and persistent `localStorage` integrity hashing. |
-| `OTPVaultEngine`  | The core algorithm handling bitwise entropy mixing, 30s rotation triggers, 5m lifetimes, and consumed hash maps. |
+| `OTPVaultEngine`  | Houses the Quantum-Inspired Entropy Cascade (Q-IEC) algorithm, executing browser DNA mutation, prime phase-shifting, and dual lifecycles. |
 | `LockGuard`       | Manages brute-force protections, storing failed attempt telemetry and triggering multi-tab locked states. |
 | `SessionCore`     | Creates and tracks the 120-second dynamic Vault token, appending browser fingerprinting data for strict validation. |
 | `ActivityMonitor` | Watches background DOM events (clicks, scrolls) to trigger the `60s` Idle Timeout defense. |

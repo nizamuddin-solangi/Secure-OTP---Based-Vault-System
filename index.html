@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureVault | Elite OTP Engine</title>
+    <!-- Google Fonts: Outfit for pristine, modern UI, JetBrains Mono for numbers -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Heart-Touching Fluid Animated Background -->
+    <div class="fluid-bg">
+        <div class="color-blob blob-1"></div>
+        <div class="color-blob blob-2"></div>
+        <div class="color-blob blob-3"></div>
+        <div class="color-blob blob-4"></div>
+        <div class="glass-overlay-bg"></div>
+    </div>
+
+    <!-- Application Layout -->
+    <div class="app-layout">
+
+        <!-- Top Navigation -->
+        <nav class="top-nav">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    </svg>
+                </div>
+                <span class="logo-text">SecureVault</span>
+            </div>
+            <div class="system-status">
+                <span id="sessionTimerText" class="timer-text">No Active Session</span>
+                <span id="globalStatusBadge" class="status-badge idle">IDLE STATE</span>
+            </div>
+        </nav>
+
+        <!-- Main Dashboard Grid -->
+        <div class="dashboard-grid">
+
+            <!-- Left Panel: Security Reputation -->
+            <aside class="side-panel left-panel">
+                <div class="panel-header">
+                    <h3>Reputation</h3>
+                    <div class="pulse-dot"></div>
+                </div>
+                <div class="score-container">
+                    <div class="score-ring-wrapper">
+                        <div class="score-ring-bg"></div>
+                        <span id="securityScoreDisplay" class="score-value">0</span>
+                    </div>
+                    <div class="score-label">SYSTEM HEALTH</div>
+                    <!-- Physics Delta Scores -->
+                    <div id="scoreDeltaContainer" class="delta-wrapper"></div>
+                </div>
+            </aside>
+
+            <!-- Center Panel: The Main Vault Engine -->
+            <main class="main-console">
+                <div id="mainWidgetGlow" class="console-glow"></div>
+
+                <!-- Lock Overlay with Exponential Timer -->
+                <div id="lockOverlay" class="lock-overlay" style="display: none;">
+                    <div class="lock-content">
+                        <svg class="lock-icon text-danger shake" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                        </svg>
+                        <h2 class="lock-title">SYSTEM LOCKED</h2>
+                        <p class="lock-desc">Multiple unauthorized access attempts detected.</p>
+                        <div id="lockCountdown" class="lock-timer text-danger">00:00</div>
+                    </div>
+                </div>
+
+                <!-- VIEW 1: Initialization -->
+                <div id="viewLogin" class="console-view active fade-in">
+                    <div class="shield-icon glow-float">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        </svg>
+                    </div>
+                    <h2 class="auth-title">Initialize Engine</h2>
+                    <p class="auth-subtitle">Establish a secure cryptographic baseline to generate dynamic OTP access
+                        tokens.</p>
+                    <button id="btnGenerateOtp" class="btn-primary-large">
+                        <span>Initialize Sequence</span>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- VIEW 2: OTP Entry -->
+                <div id="viewOtp" class="console-view fade-in" style="display: none;">
+
+                    <div class="otp-visual-header">
+                        <div class="ring-wrapper">
+                            <svg class="ring-svg" viewBox="0 0 160 160">
+                                <circle class="ring-track" cx="80" cy="80" r="70"></circle>
+                                <circle id="otpCountdownRing" class="ring-progress" cx="80" cy="80" r="70"></circle>
+                            </svg>
+                            <div class="ring-text">
+                                <span id="countdownText" class="countdown-sec">30</span>
+                                <span class="countdown-lbl">SEC</span>
+                            </div>
+                        </div>
+
+                        <div class="token-info">
+                            <span class="info-lbl">GENERATED TOKEN</span>
+                            <div id="otpDisplay" class="token-code">------</div>
+                            <div id="masterTimerDisplay" class="lifecycle-timer">Lifecycle: 05:00</div>
+                        </div>
+                    </div>
+
+                    <div class="input-wrapper">
+                        <input type="text" id="otpInput" class="otp-input-box" placeholder="ENTER 6 DIGITS"
+                            maxlength="6" autocomplete="off" inputmode="numeric">
+                        <div id="otpFeedback" class="feedback-msg">Awaiting secure input...</div>
+                    </div>
+
+                    <div class="btn-row">
+                        <button id="btnCancelOtp" class="btn btn-secondary">Abort</button>
+                        <button id="btnVerifyOtp" class="btn btn-primary">Authenticate</button>
+                    </div>
+                </div>
+
+                <!-- VIEW 3: Vault Dashboard -->
+                <div id="viewVault" class="console-view fade-in" style="display: none;">
+                    <div class="success-icon glow-pulse">
+                        <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                    </div>
+                    <h2 class="auth-title text-success">Access Granted</h2>
+                    <p class="auth-subtitle">Secure session established. Welcome to the Vault.</p>
+
+                    <div class="metrics-grid">
+                        <div class="metric-box">
+                            <span class="m-lbl">Integrity</span>
+                            <span class="m-val text-success">VERIFIED</span>
+                        </div>
+                        <div class="metric-box">
+                            <span class="m-lbl">Fingerprint</span>
+                            <span class="m-val text-accent">BOUND</span>
+                        </div>
+                        <div class="metric-box full-span">
+                            <span class="m-lbl">Session Lifespan</span>
+                            <div class="progress-bar-container">
+                                <div id="sessionProgressBar" class="progress-bar-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="btnLogout" class="btn-danger-large">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                            <polyline points="16 17 21 12 16 7"></polyline>
+                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                        </svg>
+                        <span>Sever Connection</span>
+                    </button>
+                </div>
+            </main>
+
+            <!-- Right Panel: Event Telemetry -->
+            <aside class="side-panel right-panel">
+                <div class="panel-header">
+                    <h3>Event Telemetry</h3>
+                    <button id="btnClearLogs" class="icon-btn" title="Clear Logs">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polyline points="3 6 5 6 21 6"></polyline>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+                            </path>
+                        </svg>
+                    </button>
+                </div>
+                <div id="securityLogContent" class="telemetry-log">
+                    <div class="log-empty-state">Awaiting telemetry data...</div>
+                </div>
+            </aside>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
